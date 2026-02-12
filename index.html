@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="cursor-trail" id="cursorTrail"></div>
+    <div class="hearts-container"></div>
+    <div class="bubbles-container"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="mainContent">
+            <div class="image-slot">
+                <img id="displayImage" src="cat.jpg" alt="Us" class="header-img">
+            </div>
+            
+            <h1 id="mainTitle">Will you be my Valentine BABI?</h1>
+            
+            <div class="buttons" id="btnGroup">
+                <button id="yesBtn" class="btn-primary">YES, ALWAYS! ✨</button>
+                <button id="noBtn" class="btn-secondary">No... 🥺</button>
+            </div>
+        </div>
+
+        <div id="afterYes" class="hidden">
+            <h2 id="afterYesMsg" class="glow-text"></h2>
+            
+            <div id="surpriseContent">
+                <div class="fancy-divider">💖 ✨ 💖</div>
+
+                <div class="reasons-section">
+                    <h3>4 Reasons Why I Love You So Much:</h3>
+                    <div class="reason-card">
+                        <details>
+                            <summary>Your Smile 😊</summary>
+                            <p>Isang ngiti mo lang, kinikilig na akuu hehe, tas di mo namamalayan na sinusulyapan kita tuwing magkasama us. Pag nag-aayos ka ng hair, doon pa lang huling-huli mo na ako.</p>
+                        </details>
+                    </div>
+                    <div class="reason-card">
+                        <details>
+                            <summary>Your Efforts ✨</summary>
+                            <p>Nakikita ko lahat ng ginagawa mo para satin/sakin. Ramdam ko kung pano mo ako pinapahalagahan sa bawat araw na magkasama tayo.</p>
+                        </details>
+                    </div>
+                    <div class="reason-card">
+                        <details>
+                            <summary>Your Patience ❤️</summary>
+                            <p>Salamat sa pag-unawa sa maiinitin kong ulo at sa pagiging nandyan kahit minsan ay makulit at mahirap ako intindihin.</p>
+                        </details>
+                    </div>
+                    <div class="reason-card">
+                        <details>
+                            <summary>Your Love for Me 💖</summary>
+                            <p>Higit sa lahat, yung pagmamahal na pinaparamdam mo. Ikaw yung naging pahinga at kulay ng buhay ko simula pa noon.</p>
+                        </details>
+                    </div>
+                </div>
+
+                <div id="counter" class="counter-box">
+                    <p>Counting every Day/Month/Years with you:</p>
+                    <div id="daysCount" class="days-num">488 Days</div>
+                    <p class="since-text">Since October 12, 2024</p>
+                </div>
+
+                <div id="giftSection">
+                    <p>My Love Letter For u My Wifey</p>
+                    <div id="giftBox" class="gift-box" style="cursor: pointer; font-size: 4rem;">💌</div>
+                </div>
+            </div>
+
+            <div id="letterBox" class="hidden">
+                <div class="letter-paper">
+                    <div class="letter-content">
+                        <p class="greeting">My Dearest Love,</p>
+                        <div id="typewriterText"></div>
+                        <div class="letter-footer">
+                            <p class="signature">— Your Shin :> ❤️</p>
+                            <div class="now-playing">🎵 Playing: Can't Help Falling In Love</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="journey-section">
+                    <h4>Our Journey Together 🐾</h4>
+                    <button id="openMemories" class="btn-journey">✨ Look at Our Memories Together ✨</button>
+                    <button id="backBtn" class="btn-back-text">BACK :></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="memoryModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">The Best Parts of Us 🎞️</h2>
+            <div class="memory-scroll">
+                
+                <div class="memory-item">
+                    <video id="memoryVideo1" controls class="memory-video" style="width: 100%; border-radius: 15px; border: 2px solid #ffb3c1;">
+                        <source src="1d8113da-8c2c-4727-a9a8-de906d938656.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p style="margin-top: 15px; font-weight: 600; color: #ff4d6d;">"My Pinaka-Favorite kong moments natin... 💖"</p>
+                </div>
+
+                <div class="tulip-surprise">
+                    <div class="bouquet-container">
+                        <div class="bouquet-emoji">💐</div>
+                        <div class="tulip-row">
+                            <span>🌷</span><span>🌷</span><span>🌷</span><span>🌷</span><span>🌷</span>
+                        </div>
+                    </div>
+                    <p class="tulip-msg">"Tulips for the girl who deserves the whole world. I love you so much, babi! 🌷✨"</p>
+                </div>
+
+                <div class="memory-footer">
+                    <p>...at marami pang memories ang gagawin nating dalawa. I love you! ❤️</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const yesBtn = document.getElementById("yesBtn");
+            const noBtn = document.getElementById("noBtn");
+            const displayImg = document.getElementById("displayImage");
+            const afterYes = document.getElementById("afterYes");
+            const afterYesMsg = document.getElementById("afterYesMsg");
+            const surpriseContent = document.getElementById("surpriseContent");
+            const giftBox = document.getElementById("giftBox");
+            const letterBox = document.getElementById("letterBox");
+            const openMemories = document.getElementById("openMemories");
+            const memoryModal = document.getElementById("memoryModal");
+            const closeModal = document.querySelector(".close-modal");
+            const music = document.getElementById("bgMusic");
+            const memoryVideo1 = document.getElementById("memoryVideo1");
+
+            let noClickedCount = 0;
+            const noImages = ["sad.jpg", "sadd.jpg", "saddd.jpg", "sadddd.jpg", "sad5.jpg"];
+            const noTexts = ["No... 🥺", "Sure ka? 🥺", "Isip ka muna... 💔", "Iiyak ako... 😭", "Wala nang takas! 🤕"];
+
+            function updateCounter() {
+                const startDate = new Date("2024-10-12"); 
+                const today = new Date();
+                const diff = Math.abs(today - startDate);
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("daysCount").innerText = days + " Days";
+            }
+
+            function typeWriter(text, i = 0) {
+                if (i === 0) document.getElementById("typewriterText").innerHTML = ""; 
+                if (i < text.length) {
+                    document.getElementById("typewriterText").innerHTML += text.charAt(i);
+                    setTimeout(() => typeWriter(text, i + 1), 40);
+                }
+            }
+
+            noBtn.addEventListener("click", () => {
+                if (noClickedCount < noTexts.length - 1) {
+                    displayImg.src = noImages[noClickedCount];
+                    noClickedCount++;
+                    noBtn.innerText = noTexts[noClickedCount];
+                    noBtn.style.transform = `scale(${1 - noClickedCount*0.15}) translate(${Math.random()*15}px)`;
+                    yesBtn.style.transform = `scale(${1 + noClickedCount*0.4})`;
+                } else { 
+                    displayImg.src = noImages[noImages.length - 1];
+                    noBtn.style.display = "none"; 
+                }
+            });
+
+            yesBtn.addEventListener("click", () => {
+                displayImg.src = "cat-happy.jpg"; 
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                document.getElementById("mainContent").classList.add("hidden");
+                afterYes.classList.remove("hidden");
+                updateCounter();
+                afterYesMsg.innerText = noClickedCount === 0 ? "Wow, nagyes agad HHAHAHAHA! 🥰 I love you!" : "Buti Nagyes ka pa! ❤️ Hindi kita pinilit ah, hehe!";
+            });
+
+            giftBox.addEventListener("click", () => {
+                giftBox.innerText = "📖";
+                music.volume = 0.6;
+                music.play().catch(err => console.log("Music play blocked:", err));
+                setTimeout(() => {
+                    surpriseContent.classList.add("hidden");
+                    afterYesMsg.classList.add("hidden");
+                    letterBox.classList.remove("hidden");
+                    const longMsg = "Hi babi! First of all po, happy valentines, and happy 1st motmot saatin hehehe! 💖 Alam mo babi, i cant believe na ang layo na pala ng narating natin, and im so happyyy po talaga kasi hanggang ngayon nandito pa rin tayo. Naaalala ko nung Grade 10 lang tayo nagsimula, yung mga pasulyap-sulyap lang natin sa bintana. sino mag-aakala na Grade 11 na tayo pero hanggang ngayon ay magkasama pa rin po hehe. :> G11 na tayo pero ramdam na ramdam ko pa rin yung kilig nung nagsimusla pa lang tayo, yung kaba tuwing titingin ako sa bintana niyo tas makikita kita. Naaalala ko rin nung mga panahon na nag-e-effort talaga ako maghintay sayo sa school kahit abutin tayo ng gabi, okay lang sakin basta makita lang kita. Yung paghihintay ko sayo matapos lang yung practice niyo sa film, at lalo na yung sa hiphop. kahit pag pagod ka at pawis, wala akong paki, ang ganda mo pa rin talaga sa paningin ko. Sobrang proud na proud ako sayo tuwing nakikita kitang ginagawa mo po yung best mo at, ginagalingan sa pagaaral, at masaya ako na ako yung kasama mo hehe, siyempre, hinding-hindi ko makakalimutan yung first kiss natin... 🥺 Grabe yung kaba ko nun babi pero yun yung isa sa pinaka-special na moment para sakin kasi dun ko naramdaman na totoo na talaga 'to, na akin ka na talaga. :>> Babi, gusto ko lang magpasalamat sa lahat. Thank you kasi sobrang haba ng pasensya mo sakin kahit alam ko na minsan o madalas haha napaka- mainitin ulo ko at makulit pero never mo akong sinukuan. Salamat sa pag-unawa sa topak ko at sa pag-stay kahit na minsan nakaka-stress na ako. Grabe rin yung mga efforts mo sakin baby, nakikita ko lahat 'yun at sobrang swerte ko kasi ikaw yung naging babi ko. Naiiyak ako pag naiisip ko na kung wala ka baka boring lang buhay ko. Ikaw yung naging kulay ng high school life ko at ikaw yung pahinga ko tuwing pagod ako sa lahat. Sorry kung minsan ay napapagalitan ko ikaw at natataasan ng bosis :<< pero mahal na mahal kita sobra-sobra pa sa iniisip mo po. Pinky promise po tayo babi ah? Na magtatapos tayo ng pag-aaral ng sabay, tas magpapakayaman tayo nang husto. Kasi babi, hindi lang hanggang dito 'to. In the future, ikaw na yung magiging fiance ko, hanggang sa maging wifey na kita, at maging mommy ng mga little ones natin. Sobrang excited na ako sa future na kasama ka opo. Happy Valentines uli my love at happy 1st motmot sa atin! ✨ Kakayanin natin 'to basta magkasama tayo. I promise na mas lalo pa kitang aalagaan at mamahalin. Ikaw lang sapat na babi, hinding-hindi ako magsasawa sayo. I love you so much baby! ❤️";
+                    typeWriter(longMsg);
+                }, 500);
+            });
+
+            openMemories.addEventListener("click", () => {
+                memoryModal.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+                music.pause(); 
+            });
+
+            closeModal.addEventListener("click", () => {
+                memoryModal.classList.add("hidden");
+                document.body.style.overflow = "auto";
+                if(memoryVideo1) memoryVideo1.pause();
+                music.play();
+            });
+
+            document.getElementById("backBtn").addEventListener("click", () => {
+                location.reload();
+            });
+        });
+    </script>
+</body>
+</html>
